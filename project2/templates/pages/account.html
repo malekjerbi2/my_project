@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="register-box">
+  <h2>Create Your Sweet Cherry Account 🍒</h2>
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create Account</button>
+  </form>
+</div>
+
+<style>
+  body {
+    background-color: #fff0f5;
+  }
+  .register-box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    width: 400px;
+    margin: 60px auto;
+    font-family: 'Poppins', sans-serif;
+  }
+  h2 {
+    text-align: center;
+    color: #d6336c;
+  }
+  form input, form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+  }
+  form button {
+    background-color: #d6336c;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  form button:hover {
+    background-color: #c2185b;
+  }
+</style>
+
+{% endblock content %}

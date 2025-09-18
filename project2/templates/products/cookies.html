@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Liste des Cookies 🍪</h1>
+
+<!-- We'll replace this block below -->
+<div id="cookie-list">
+  <!-- JavaScript will insert cookies here -->
+</div>
+
+<script>
+  fetch('/products/api/cookies/')
+    .then(response => response.json())
+    .then(data => {
+      const container = document.getElementById('cookie-list');
+      if (data.length === 0) {
+        container.innerHTML = '<p>Aucun cookie trouvé.</p>';
+      } else {
+        data.forEach(cookie => {
+          const item = document.createElement('div');
+          item.innerHTML = `
+            <h2>${cookie.name}</h2>
+            <p>${cookie.content}</p>
+            <strong>${cookie.price} DT</strong><br>
+            <em>Catégorie: ${cookie.category}</em><br>
+            ${cookie.image ? `<img src="${cookie.image}" alt="${cookie.name}" style="max-width:200px;">` : ''}
+            <hr>
+          `;
+          container.appendChild(item);
+        });
+      }
+    });
+</script>
+
+{% endblock content %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>🍰 Nos Cheesecakes</h1>
+
+<div id="cheesecake-list">
+  <!-- Cheesecakes will be loaded here -->
+</div>
+
+<script>
+  fetch('/products/api/cheesecakes/')
+    .then(response => response.json())
+    .then(data => {
+      const container = document.getElementById('cheesecake-list');
+      if (data.length === 0) {
+        container.innerHTML = '<p>Aucun cheesecake trouvé.</p>';
+      } else {
+        data.forEach(cake => {
+          const item = document.createElement('div');
+          item.style.marginBottom = '20px';
+          item.innerHTML = `
+            <h2>${cake.name}</h2>
+            <p>${cake.content}</p>
+            <strong>${cake.price} DT</strong><br>
+            ${cake.image ? `<img src="${cake.image}" alt="${cake.name}" style="max-width:200px;">` : ''}
+            <hr>
+          `;
+          container.appendChild(item);
+        });
+      }
+    });
+</script>
+
+{% endblock content %}
